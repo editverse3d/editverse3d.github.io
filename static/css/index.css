@@ -42,11 +42,6 @@ body {
   padding-bottom: 1.5rem;
 }
 
-.external-link.button[disabled] {
-  cursor: not-allowed;
-  opacity: 0.85;
-}
-
 .pane-labels {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

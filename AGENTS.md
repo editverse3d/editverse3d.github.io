@@ -1,19 +1,19 @@
 # EditVerse3D project website
 
+This repository inherits [pages/AGENTS.md](../AGENTS.md).
+
 ## Maintenance
 
 - Maintain this website locally and publish through GitHub Pages, independently
   of the research server.
 - Author information follows the user-confirmed version: Guosheng Lin is the
   corresponding author. Keep this convention when reconciling external metadata.
-- Keep paper and supplementary PDF copies out of this repository; use the
-  existing shared Google Drive files.
-- The user manages Google Drive uploads. For revised final PDFs, provide the
-  files for the user to upload as new versions of the existing shared files.
-  Keep the links stable and check public access after an update.
+- Keep the paper and supplementary PDFs on Google Drive, outside this repository. To publish a
+  revised PDF, upload it as a new version of the file linked by the corresponding
+  Paper or Supp button. Open the same link while signed out and verify that it
+  displays the revised PDF.
 - When changing shared resource links or formal citation information, check
   consistency with `../cuteyyt.github.io/`.
-- Enable the Code link only when a verified public repository URL is provided.
 
 ## Local preview
 
@@ -33,6 +33,5 @@ and published content.
 
 - GitHub Pages automatically publishes the root directory of `main`; no local
   build or deployment script is needed. Pushing `main` triggers publication.
-- Obtain explicit user authorization before pushing or publishing. Successful
-  local review alone does not authorize a remote update. After publication,
-  check the deployment result and live website.
+- Obtain explicit user authorization before pushing or publishing. After
+  publication, check the deployment result and live website.
