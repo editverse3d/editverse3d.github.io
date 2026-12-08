@@ -1,24 +1,55 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const featuredVideos = document.querySelectorAll('.featured-video');
+const visibleFeatured = new Set();
+const manuallyPaused = new WeakSet();
+
+function loadFeatured(video) {
+  if (!video.dataset.src) return;
+  video.src = video.dataset.src;
+  delete video.dataset.src;
+}
 
 const featuredLoader = new IntersectionObserver(entries => {
   entries.forEach(({ target: video, isIntersecting }) => {
     if (!isIntersecting) return;
-    video.autoplay = !reducedMotion.matches;
-    video.src = video.dataset.src;
-    delete video.dataset.src;
+    loadFeatured(video);
     featuredLoader.unobserve(video);
   });
 }, { rootMargin: '300px 0px' });
 
-featuredVideos.forEach(video => featuredLoader.observe(video));
+const featuredPlayback = new IntersectionObserver(entries => {
+  entries.forEach(({ target: video, isIntersecting }) => {
+    if (isIntersecting) {
+      visibleFeatured.add(video);
+      loadFeatured(video);
+      if (!reducedMotion.matches && !manuallyPaused.has(video)) {
+        video.play().catch(() => {});
+      }
+    } else {
+      visibleFeatured.delete(video);
+      video.pause();
+    }
+  });
+});
+
+featuredVideos.forEach(video => {
+  featuredLoader.observe(video);
+  featuredPlayback.observe(video);
+  video.addEventListener('pause', () => {
+    if (visibleFeatured.has(video) && !reducedMotion.matches && video.paused) {
+      manuallyPaused.add(video);
+    }
+  });
+  video.addEventListener('play', () => manuallyPaused.delete(video));
+});
 
 reducedMotion.addEventListener('change', () => {
-  featuredVideos.forEach(video => {
-    video.autoplay = !reducedMotion.matches;
-  });
   if (reducedMotion.matches) {
     document.querySelectorAll('#results video').forEach(video => video.pause());
+  } else {
+    visibleFeatured.forEach(video => {
+      if (!manuallyPaused.has(video)) video.play().catch(() => {});
+    });
   }
 });
 
